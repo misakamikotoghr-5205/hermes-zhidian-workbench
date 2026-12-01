@@ -1,0 +1,48 @@
+name: zhidian-workbench
+version: "1.0.0"
+manifest_version: 2
+api_version: 1
+description: "Offline deterministic document redline diffing, spreadsheet auditing, dry-run workspace organization, and optional loopback ZhiDian Desktop bridge."
+author: misakamikotoghr-5205
+license: Apache-2.0
+homepage: https://github.com/misakamikotoghr-5205/hermes-zhidian-workbench
+requires_hermes: ">=0.21.5"
+python_dependencies: []
+requires_env: []
+optional_env:
+  - ZHIDIAN_MCP_TOKEN
+provides_tools:
+  - zhidian_diff_compare
+  - zhidian_sheet_inspect
+  - zhidian_organize_plan
+  - zhidian_desktop_bridge
+provides_hooks: []
+provides_middleware: []
+tags:
+  - productivity
+  - documents
+  - spreadsheets
+  - diff
+  - offline
+  - zhidian
+config_schema:
+  desktop_token:
+    type: secret
+    env: ZHIDIAN_MCP_TOKEN
+    required: false
+    description: "Local ZhiDian Desktop bearer token for the optional loopback bridge."
+  workspace_root:
+    type: string
+    required: false
+    default: ""
+    description: "Optional workspace root directory for strict realpath containment (defaults to current working directory)."
+  desktop_bridge_port:
+    type: integer
+    required: false
+    default: 47600
+    description: "Optional loopback TCP port on 127.0.0.1 for a locally running Windows ZhiDian Desktop instance."
+  locale:
+    type: string
+    required: false
+    default: "en"
+    description: "Output category label language for zhidian_organize_plan ('en' or 'zh')."
